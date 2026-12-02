@@ -1,20 +1,21 @@
 ---
-mode: ContinuousDeployment
-major-version-bump-message: '\+semver:\s?(breaking|major)'
-minor-version-bump-message: '\+semver:\s?(feature|minor)'
-patch-version-bump-message: '\+semver:\s?(fix|patch)'
-branches:
-  master:
-    label: ''
-    increment: Patch
-    regex: "^master$|^main$"
-  develop:
-    label: '{useBranchName}'
-    increment: Patch
-  feature:
-    label: '{useBranchName}'
-    increment: Minor
-    regex: "^feature/.*|^feat/.*"
-ignore:
-  sha: []
-merge-message-formats: {}
+calculation:
+  mode: ContinuousDeployment
+  major-version-bump-message: '\+semver:\s?(breaking|major)'
+  minor-version-bump-message: '\+semver:\s?(feature|minor)'
+  patch-version-bump-message: '\+semver:\s?(fix|patch)'
+  branches:
+    main:
+      label: ''
+      increment: Patch
+      regex: "^master$|^main$"
+    develop:
+      label: '{useBranchName}'
+      increment: Patch
+    feature:
+      label: '{useBranchName}'
+      increment: Minor
+      regex: "^feature/.*|^feat/.*"
+  ignore:
+    sha: []
+  merge-message-formats: {}
